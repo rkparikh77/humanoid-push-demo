@@ -8,6 +8,6 @@ Attach `media/demo.gif` (13 s: a 0.8 m/s push through the centre of mass that th
 
 Before posting:
 
-- The page is not online yet. Publish it first (GitHub Pages from the `main` branch root works) and put the link in the post.
+- The page is live at https://rkparikh77.github.io/humanoid-push-demo/ (published 2026-12-08). Put that link in the post.
 - Keep the credit to the MuJoCo Playground authors and MuJoCo Menagerie in the post itself, not only on the page. Tagging them is your call; the page claims no affiliation or endorsement.
 - Numbers in the caption come from `assets/t1/measured.json` (40 trials per push size, walking at a commanded 0.5 m/s, desktop MuJoCo 4.1.0). If you change the caption, do not round 0.6 and 1.4 into a ratio or call the policy weak: the torso push is outside what it was trained on.
