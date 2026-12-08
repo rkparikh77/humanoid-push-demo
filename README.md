@@ -76,7 +76,7 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=../humanoid-zoo/src ../humanoid-zoo/.venv/b
 
 ## Load time and frame rate
 
-Measured on an Apple M5 Pro laptop from a local server, so network time is not included: the page is ready 0.7 to 1.0 s after navigation starts (0.66 to 0.78 s over three loads in a visible desktop browser, 0.82 to 1.03 s over three in headless Chromium). It loads 39 files, 32.5 MB uncompressed (the two WebAssembly files are 20.8 MB, the meshes 8.1 MB). Gzipping every file gives 10.1 MB; whether a given host compresses `.wasm`, `.stl` and `.onnx` files was not checked. The simulation holds 1.00x speed at the display's refresh rate: 120 frames/s in a visible browser window, 60 in headless Chromium with the Metal GPU backend. One control step (policy plus ten physics steps) takes about 0.3 ms of the 20 ms it has.
+Measured on an Apple M5 Pro laptop from a local server, so network time is not included: the page is ready 0.6 to 1.0 s after navigation starts (0.66 to 0.78 s over three loads in a visible desktop browser, 0.63 to 1.03 s over five in headless Chromium). It loads 39 files, 32.5 MB uncompressed (the two WebAssembly files are 20.8 MB, the meshes 8.1 MB). Gzipping every file gives 10.1 MB; whether a given host compresses `.wasm`, `.stl` and `.onnx` files was not checked. The simulation holds 1.00x speed at the display's refresh rate: 120 frames/s in a visible browser window, 60 in headless Chromium with the Metal GPU backend. One control step (policy plus ten physics steps) takes about 0.3 ms of the 20 ms it has.
 
 ## Licences
 
