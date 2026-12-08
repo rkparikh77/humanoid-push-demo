@@ -1,0 +1,13 @@
+{
+  "name": "humanoid-push-demo",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "test": "node --test tests/parity.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

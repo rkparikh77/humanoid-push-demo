@@ -1,0 +1,106 @@
+{
+ "walk": {
+  "fell": false,
+  "fall_time": 7.0,
+  "seeded_fell": 0,
+  "seeds": 6,
+  "robust": true,
+  "steps": 350
+ },
+ "stand": {
+  "fell": false,
+  "fall_time": 3.0,
+  "seeded_fell": 0,
+  "seeds": 6,
+  "robust": true,
+  "steps": 150
+ },
+ "walk_fast": {
+  "fell": false,
+  "fall_time": 3.0,
+  "seeded_fell": 0,
+  "seeds": 6,
+  "robust": true,
+  "steps": 150
+ },
+ "torso_small": {
+  "fell": false,
+  "fall_time": 7.0,
+  "seeded_fell": 0,
+  "seeds": 6,
+  "robust": true,
+  "steps": 350
+ },
+ "torso_big": {
+  "fell": true,
+  "fall_time": 3.52,
+  "seeded_fell": 6,
+  "seeds": 6,
+  "robust": true,
+  "steps": 176
+ },
+ "com_big": {
+  "fell": false,
+  "fall_time": 7.0,
+  "seeded_fell": 0,
+  "seeds": 6,
+  "robust": true,
+  "steps": 350
+ },
+ "delay30": {
+  "fell": false,
+  "fall_time": 7.0,
+  "seeded_fell": 0,
+  "seeds": 6,
+  "robust": true,
+  "steps": 350
+ },
+ "delay40": {
+  "fell": false,
+  "fall_time": 7.0,
+  "seeded_fell": 0,
+  "seeds": 6,
+  "robust": true,
+  "steps": 350
+ },
+ "delay100": {
+  "fell": true,
+  "fall_time": 1.56,
+  "seeded_fell": 6,
+  "seeds": 6,
+  "robust": true,
+  "steps": 78
+ },
+ "walk_converged": {
+  "fell": false,
+  "fall_time": 7.0,
+  "seeded_fell": 0,
+  "seeds": 6,
+  "robust": true,
+  "steps": 350
+ },
+ "torso_big_converged": {
+  "fell": true,
+  "fall_time": 3.52,
+  "seeded_fell": 6,
+  "seeds": 6,
+  "robust": true,
+  "steps": 176
+ },
+ "com_big_converged": {
+  "fell": false,
+  "fall_time": 7.0,
+  "seeded_fell": 0,
+  "seeds": 6,
+  "robust": true,
+  "steps": 350
+ },
+ "delay30_converged": {
+  "fell": false,
+  "fall_time": 7.0,
+  "seeded_fell": 0,
+  "seeds": 6,
+  "robust": true,
+  "steps": 350
+ }
+}

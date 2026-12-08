@@ -1,0 +1,369 @@
+{
+ "tolerances": {
+  "ctrl": 1e-9,
+  "phase": 1e-12,
+  "policy": 0.0001,
+  "direct": 0.000001,
+  "obs": 0.0001,
+  "action": 0.001,
+  "median": 0.000001,
+  "early": 0.001,
+  "vx": 0.1
+ },
+ "resync": {
+  "walk": {
+   "steps": 349,
+   "ctrl": 0,
+   "phase": 0,
+   "direct": 0,
+   "policy": 0.0000013113021850585938,
+   "obsMax": 0.020214758813381195,
+   "obsMedian": 0,
+   "obsStepsAbove1e4": 93,
+   "actionMax": 0.0005587935447692871,
+   "actionMedian": 6.631016731262207e-7
+  },
+  "stand": {
+   "steps": 149,
+   "ctrl": 0,
+   "phase": 0,
+   "direct": 0,
+   "policy": 8.940696716308594e-7,
+   "obsMax": 0,
+   "obsMedian": 0,
+   "obsStepsAbove1e4": 0,
+   "actionMax": 8.940696716308594e-7,
+   "actionMedian": 3.725290298461914e-7
+  },
+  "walk_fast": {
+   "steps": 149,
+   "ctrl": 0,
+   "phase": 0,
+   "direct": 0,
+   "policy": 0.0000013113021850585938,
+   "obsMax": 0.05628091096878052,
+   "obsMedian": 0,
+   "obsStepsAbove1e4": 47,
+   "actionMax": 0.00298430398106575,
+   "actionMedian": 8.046627044677734e-7
+  },
+  "torso_small": {
+   "steps": 349,
+   "ctrl": 0,
+   "phase": 0,
+   "direct": 0,
+   "policy": 0.0000015795230865478516,
+   "obsMax": 0.02030696654401254,
+   "obsMedian": 0,
+   "obsStepsAbove1e4": 102,
+   "actionMax": 0.0005587935447692871,
+   "actionMedian": 6.556510925292969e-7
+  },
+  "torso_big": {
+   "steps": 175,
+   "ctrl": 0,
+   "phase": 0,
+   "direct": 0,
+   "policy": 0.0000021010637283325195,
+   "obsMax": 0.027972968760877848,
+   "obsMedian": 0,
+   "obsStepsAbove1e4": 47,
+   "actionMax": 0.0005587935447692871,
+   "actionMedian": 7.152557373046875e-7
+  },
+  "com_big": {
+   "steps": 349,
+   "ctrl": 0,
+   "phase": 0,
+   "direct": 0,
+   "policy": 0.0000015497207641601562,
+   "obsMax": 0.020214758813381195,
+   "obsMedian": 0,
+   "obsStepsAbove1e4": 98,
+   "actionMax": 0.0005587935447692871,
+   "actionMedian": 6.556510925292969e-7
+  },
+  "delay30": {
+   "steps": 349,
+   "ctrl": 0,
+   "phase": 0,
+   "direct": 0,
+   "policy": 0.0000015124678611755371,
+   "obsMax": 0.01574588567018509,
+   "obsMedian": 0,
+   "obsStepsAbove1e4": 104,
+   "actionMax": 0.0003558993339538574,
+   "actionMedian": 6.780028343200684e-7
+  },
+  "delay40": {
+   "steps": 349,
+   "ctrl": 0,
+   "phase": 0,
+   "direct": 0,
+   "policy": 0.0000017136335372924805,
+   "obsMax": 0.0727478675544262,
+   "obsMedian": 0,
+   "obsStepsAbove1e4": 117,
+   "actionMax": 0.002734929323196411,
+   "actionMedian": 7.180497050285339e-7
+  },
+  "delay100": {
+   "steps": 77,
+   "ctrl": 0,
+   "phase": 0,
+   "direct": 0,
+   "policy": 0.0000019222497940063477,
+   "obsMax": 0.020515670534223318,
+   "obsMedian": 0,
+   "obsStepsAbove1e4": 26,
+   "actionMax": 0.00046366453170776367,
+   "actionMedian": 0.0000011771917343139648
+  },
+  "walk_converged": {
+   "steps": 349,
+   "ctrl": 0,
+   "phase": 0,
+   "direct": 0,
+   "policy": 0.0000016540288925170898,
+   "obsMax": 0,
+   "obsMedian": 0,
+   "obsStepsAbove1e4": 0,
+   "actionMax": 0.0000016540288925170898,
+   "actionMedian": 5.288748070597649e-7
+  },
+  "torso_big_converged": {
+   "steps": 175,
+   "ctrl": 0,
+   "phase": 0,
+   "direct": 0,
+   "policy": 0.0000021457672119140625,
+   "obsMax": 0,
+   "obsMedian": 0,
+   "obsStepsAbove1e4": 0,
+   "actionMax": 0.0000021457672119140625,
+   "actionMedian": 5.513429641723633e-7
+  },
+  "com_big_converged": {
+   "steps": 349,
+   "ctrl": 0,
+   "phase": 0,
+   "direct": 0,
+   "policy": 0.0000015795230865478516,
+   "obsMax": 0,
+   "obsMedian": 0,
+   "obsStepsAbove1e4": 0,
+   "actionMax": 0.0000015795230865478516,
+   "actionMedian": 5.21540641784668e-7
+  },
+  "delay30_converged": {
+   "steps": 349,
+   "ctrl": 0,
+   "phase": 0,
+   "direct": 0,
+   "policy": 0.0000016763806343078613,
+   "obsMax": 0,
+   "obsMedian": 0,
+   "obsStepsAbove1e4": 0,
+   "actionMax": 0.0000016763806343078613,
+   "actionMedian": 5.140900611877441e-7
+  }
+ },
+ "freeRun": {
+  "walk": {
+   "fell": false,
+   "pyFell": false,
+   "steps": 350,
+   "pySteps": 350,
+   "vx": 0.4578589594993525,
+   "pyVx": 0.4592778188537976,
+   "maxObsErrFirst25": 0.0031975507736206055,
+   "maxActErrFirst25": 0.00032520294189453125,
+   "firstStepObsErrAbove": {
+    "1e-6": 1,
+    "1e-3": 4,
+    "1e-1": 108
+   }
+  },
+  "stand": {
+   "fell": false,
+   "pyFell": false,
+   "steps": 150,
+   "pySteps": 150,
+   "vx": -0.0006525024483518948,
+   "pyVx": -0.0006525004724372736,
+   "maxObsErrFirst25": 0.0000019073486328125,
+   "maxActErrFirst25": 0.0000012516975402832031,
+   "firstStepObsErrAbove": {
+    "1e-6": 2,
+    "1e-3": null,
+    "1e-1": null
+   }
+  },
+  "walk_fast": {
+   "fell": false,
+   "pyFell": false,
+   "steps": 150,
+   "pySteps": 150,
+   "vx": 0.8567756159856913,
+   "pyVx": 0.8560973849896985,
+   "maxObsErrFirst25": 0.028036389499902725,
+   "maxActErrFirst25": 0.0008147507905960083,
+   "firstStepObsErrAbove": {
+    "1e-6": 1,
+    "1e-3": 5,
+    "1e-1": 55
+   }
+  },
+  "torso_small": {
+   "fell": false,
+   "pyFell": false,
+   "steps": 350,
+   "pySteps": 350,
+   "vx": 0.4602558226496396,
+   "pyVx": 0.4603964099568003,
+   "maxObsErrFirst25": 0.0031975507736206055,
+   "maxActErrFirst25": 0.00032520294189453125,
+   "firstStepObsErrAbove": {
+    "1e-6": 1,
+    "1e-3": 4,
+    "1e-1": 108
+   }
+  },
+  "torso_big": {
+   "fell": true,
+   "pyFell": true,
+   "steps": 176,
+   "pySteps": 176,
+   "vx": 0.8595311228022326,
+   "pyVx": 0.8597936662598284,
+   "maxObsErrFirst25": 0.0031975507736206055,
+   "maxActErrFirst25": 0.00032520294189453125,
+   "firstStepObsErrAbove": {
+    "1e-6": 1,
+    "1e-3": 4,
+    "1e-1": 108
+   }
+  },
+  "com_big": {
+   "fell": false,
+   "pyFell": false,
+   "steps": 350,
+   "pySteps": 350,
+   "vx": 0.46284115522033664,
+   "pyVx": 0.46525931230409734,
+   "maxObsErrFirst25": 0.0031975507736206055,
+   "maxActErrFirst25": 0.00032520294189453125,
+   "firstStepObsErrAbove": {
+    "1e-6": 1,
+    "1e-3": 4,
+    "1e-1": 108
+   }
+  },
+  "delay30": {
+   "fell": false,
+   "pyFell": false,
+   "steps": 350,
+   "pySteps": 350,
+   "vx": 0.47650008690858314,
+   "pyVx": 0.4761316681620189,
+   "maxObsErrFirst25": 0.001579880714416504,
+   "maxActErrFirst25": 0.00018870830535888672,
+   "firstStepObsErrAbove": {
+    "1e-6": 1,
+    "1e-3": 10,
+    "1e-1": 212
+   }
+  },
+  "delay40": {
+   "fell": false,
+   "pyFell": false,
+   "steps": 350,
+   "pySteps": 350,
+   "vx": 0.48651343283698734,
+   "pyVx": 0.4873785511548845,
+   "maxObsErrFirst25": 0.009895101189613342,
+   "maxActErrFirst25": 0.000824660062789917,
+   "firstStepObsErrAbove": {
+    "1e-6": 1,
+    "1e-3": 4,
+    "1e-1": 34
+   }
+  },
+  "delay100": {
+   "fell": true,
+   "pyFell": true,
+   "steps": 78,
+   "pySteps": 78,
+   "vx": null,
+   "pyVx": null,
+   "maxObsErrFirst25": 0.007909487932920456,
+   "maxActErrFirst25": 0.00038486719131469727,
+   "firstStepObsErrAbove": {
+    "1e-6": 1,
+    "1e-3": 12,
+    "1e-1": 42
+   }
+  },
+  "walk_converged": {
+   "fell": false,
+   "pyFell": false,
+   "steps": 350,
+   "pySteps": 350,
+   "vx": 0.4584875657448484,
+   "pyVx": 0.4584875228127403,
+   "maxObsErrFirst25": 0.0000054836273193359375,
+   "maxActErrFirst25": 0.0000011920928955078125,
+   "firstStepObsErrAbove": {
+    "1e-6": 1,
+    "1e-3": null,
+    "1e-1": null
+   }
+  },
+  "torso_big_converged": {
+   "fell": true,
+   "pyFell": true,
+   "steps": 176,
+   "pySteps": 176,
+   "vx": 0.8599658048268266,
+   "pyVx": 0.859965758814506,
+   "maxObsErrFirst25": 0.0000054836273193359375,
+   "maxActErrFirst25": 0.0000011920928955078125,
+   "firstStepObsErrAbove": {
+    "1e-6": 1,
+    "1e-3": null,
+    "1e-1": null
+   }
+  },
+  "com_big_converged": {
+   "fell": false,
+   "pyFell": false,
+   "steps": 350,
+   "pySteps": 350,
+   "vx": 0.46265687327911276,
+   "pyVx": 0.4626568428978117,
+   "maxObsErrFirst25": 0.0000054836273193359375,
+   "maxActErrFirst25": 0.0000011920928955078125,
+   "firstStepObsErrAbove": {
+    "1e-6": 1,
+    "1e-3": null,
+    "1e-1": null
+   }
+  },
+  "delay30_converged": {
+   "fell": false,
+   "pyFell": false,
+   "steps": 350,
+   "pySteps": 350,
+   "vx": 0.4760231904545429,
+   "pyVx": 0.47602315475994383,
+   "maxObsErrFirst25": 0.000003293156623840332,
+   "maxActErrFirst25": 0.0000011026859283447266,
+   "firstStepObsErrAbove": {
+    "1e-6": 1,
+    "1e-3": null,
+    "1e-1": null
+   }
+  }
+ },
+ "foreignRequests": []
+}
