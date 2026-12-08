@@ -1,7 +1,7 @@
 {
- "loadMs": 981.5,
+ "loadMs": 630.6000000238419,
  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
- "walkSpeed": 0.46465514957687504,
+ "walkSpeed": 0.46452573193455443,
  "fps": 60.00393468424162,
  "simRate": 1.0033444816053516,
  "pushes": {
@@ -13,7 +13,7 @@
   "torso": [
    "Fell 0.8 s after the push",
    "Fell 0.7 s after the push",
-   "Fell 0.7 s after the push"
+   "Fell 0.8 s after the push"
   ]
  },
  "readout": {
@@ -25,13 +25,13 @@
  "dragPush": "Fell 0.5 s after the push",
  "smallPush": "Stayed up for 4 s after the push",
  "fastSpeed": 0.8670541863912291,
- "standSpeed": 0.00016317161325216093,
+ "standSpeed": 0.0001635177551544062,
  "delay100": "Fell with no push",
  "delay40": "Walking",
- "msPerControlStep": 0.31899999976158144,
+ "msPerControlStep": 0.31466666658719383,
  "filesLoaded": 39,
- "bytesLoaded": 32492962,
- "bytesLoadedGzip": 10090040,
+ "bytesLoaded": 32493698,
+ "bytesLoadedGzip": 10090239,
  "consoleErrors": [],
  "foreignRequests": []
 }

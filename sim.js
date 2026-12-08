@@ -132,7 +132,7 @@ export async function createSim(robot = 't1') {
       if (steps) {
         sim.history = sim.history.concat([target]).slice(-Math.floor(steps) - 2);
         target = held(sim.history, steps);
-      }
+      } else sim.history = []; // so turning the delay back on does not replay stale targets
       data.ctrl.set(target);
       return target;
     },

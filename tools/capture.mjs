@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
-import { chromium } from 'playwright';
+import { chromium, devices } from 'playwright';
 import { serve } from './serve.mjs';
 
 const MEDIA = new URL('../media/', import.meta.url);
@@ -122,19 +122,43 @@ console.log(out);
 await context.close();
 fs.rmSync(await page.video().path()); // the full check is too long to share; record a short clip instead
 
-const clipCtx = await browser.newContext({ viewport: { width: 900, height: 640 }, recordVideo: { dir: MEDIA.pathname, size: { width: 900, height: 640 } } });
-const clip = await clipCtx.newPage();
-await clip.goto(origin + '/');
-await clip.waitForSelector('#push:not([disabled])');
-await clip.locator('#stage').scrollIntoViewIfNeeded();
-await clip.evaluate(() => scrollBy(0, 150));
-const started = Date.now();
-await clip.waitForTimeout(2500);
-await clip.check('input[name=mode][value=com]'); await clip.click('#push'); await clip.waitForTimeout(5000);
-await clip.check('input[name=mode][value=torso]'); await clip.click('#push'); await clip.waitForTimeout(3500);
-await clipCtx.close();
+// phone-sized viewport with touch (emulated on this machine, not a physical phone)
+const phoneCtx = await browser.newContext({ ...devices['Pixel 7'] });
+const phone = await phoneCtx.newPage();
+await phone.goto(origin + '/');
+await phone.waitForSelector('#push:not([disabled])');
+await phone.locator('#stage').scrollIntoViewIfNeeded();
+await phone.waitForTimeout(3000);
+await phone.tap('#push');
+assert.match(await phone.textContent('#status'), /Pushed/);
+assert.ok(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scrolling on a phone');
+await phone.waitForTimeout(400);
+await phone.screenshot({ path: new URL('4_phone_layout_emulated.png', MEDIA).pathname });
+await phoneCtx.close();
+
+// the clip: a push through the centre of mass that is survived, then the same push on the torso and a fall.
+// One take is one sample, so retake until it shows what the captions say (the measured rates are 33 and 2 of 40).
 const webm = new URL('demo.webm', MEDIA).pathname;
-fs.renameSync(await clip.video().path(), webm);
+for (let take = 1; ; take++) {
+  const clipCtx = await browser.newContext({ viewport: { width: 900, height: 640 }, recordVideo: { dir: MEDIA.pathname, size: { width: 900, height: 640 } } });
+  const clip = await clipCtx.newPage();
+  const seen = async (mode) => {
+    await clip.check(`input[name=mode][value=${mode}]`); await clip.click('#push');
+    await clip.waitForFunction(() => /Fell|Stayed/.test(document.getElementById('status').textContent), null, { timeout: 30000 });
+    const s = await clip.textContent('#status');
+    await clip.waitForTimeout(1200);
+    return s;
+  };
+  await clip.goto(origin + '/');
+  await clip.waitForSelector('#push:not([disabled])');
+  await clip.evaluate(() => scrollBy(0, 150));
+  await clip.waitForTimeout(2500);
+  const shown = [await seen('com'), await seen('torso')];
+  await clipCtx.close();
+  if (/Stayed/.test(shown[0]) && /Fell/.test(shown[1])) { fs.renameSync(await clip.video().path(), webm); console.log('clip take', take, shown); break; }
+  fs.rmSync(await clip.video().path());
+  assert.ok(take < 5, `clip never showed survive-then-fall: ${shown}`);
+}
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', webm, '-vf', 'fps=12,scale=720:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][a2]paletteuse'.replace('[b][a2]', '[b][p]'), new URL('demo.gif', MEDIA).pathname]);
 await browser.close();
 server.close();

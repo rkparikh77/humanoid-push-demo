@@ -15,7 +15,7 @@ A push is a constant horizontal force for 0.1 s. Its size is impulse divided by 
 - **on the torso link**, 19 cm above the robot's centre of mass, which tips the robot as well as moving it (this is humanoid-zoo's push);
 - **through the centre of mass**, shared among all links by mass, which only moves it.
 
-Measured in desktop MuJoCo for this policy, walking at a commanded 0.5 m/s, 40 trials per size (4 directions x 10 start poses, the robot must stay up 4 s). The torso column is humanoid-zoo's published scorecard; the centre-of-mass column was run for this page with the same seeds, push times and directions ([tools/build_measured.py](https://github.com/rkparikh77/humanoid-push-demo/blob/main/tools/build_measured.py), which first re-runs the torso column and stops if it does not match the scorecard exactly).
+Measured in desktop MuJoCo for this policy, walking at a commanded 0.5 m/s, 40 trials per size (4 directions x 10 start poses, the robot must stay up 4 s). The torso column is humanoid-zoo's published scorecard; the centre-of-mass column is not in that scorecard (humanoid-zoo reports the comparison on 12 trials at four sizes) and was run for this page with the same seeds, push times and directions ([tools/build_measured.py](https://github.com/rkparikh77/humanoid-push-demo/blob/main/tools/build_measured.py), which first re-runs the torso column and stops if it does not match the scorecard exactly).
 
 | Push, m/s | 0.2 | 0.4 | 0.6 | 0.8 | 1.0 | 1.2 | 1.4 | 1.6 | 1.8 | 2.0 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -58,7 +58,7 @@ Any static file server works; nothing needs building. The repository root is the
 | Free run, all 13 episodes: fall or no fall | same as Python | 13 of 13, the three falls at the same control step |
 | Free run, episodes that stay up: forward speed over the last 2 s | within 0.1 m/s | within 0.003 m/s |
 
-**Where the trajectories diverge, and why.** With the upstream settings the browser and Python trajectories separate almost at once: the observation differs by more than 1e-6 after 1 or 2 control steps (0.02 to 0.04 s), by more than 1e-3 after 4 to 12 steps (0.08 to 0.24 s), and by more than 0.1 after 34 to 212 steps (0.7 to 4.2 s). Standing still they never pass 1e-3. This is not a porting error and is mostly not WebAssembly either. The upstream model stops MuJoCo's constraint solver after 3 iterations, before it has converged, and then the result of a step jumps when its input changes in the last digit. [tools/sensitivity_check.py](https://github.com/rkparikh77/humanoid-push-demo/blob/main/tools/sensitivity_check.py) shows it in native MuJoCo alone: replaying a recorded control step reproduces it exactly, but nudging one joint speed by 1e-13 rad/s changes the result by more than 1e-6 rad/s on 174 of 349 control steps (up to 1.5 rad/s); with the solver allowed 100 iterations it is 0 of 349. With the solver converged, the WebAssembly and native builds agree on every one of 1,222 single control steps to the last digit of the 32-bit observation, and a free run stays within 1e-3 for the whole episode. So the demo runs the same controller and the same physics as the Python reference, but a single run in the browser is a different sample of a chaotic system, not a replay. That is also true between two desktop machines.
+**Where the trajectories diverge, and why.** With the upstream settings the browser and Python trajectories separate almost at once: the observation differs by more than 1e-6 after 1 or 2 control steps (0.02 to 0.04 s), by more than 1e-3 after 4 to 12 steps (0.08 to 0.24 s), and by more than 0.1 after 34 to 212 steps (0.7 to 4.2 s). Standing still they never pass 1e-3. This is not a porting error and is mostly not WebAssembly either. The upstream model stops MuJoCo's constraint solver after 3 iterations, before it has converged, and then the result of a step jumps when its input changes in the last digit. [tools/sensitivity_check.py](https://github.com/rkparikh77/humanoid-push-demo/blob/main/tools/sensitivity_check.py) shows it in native MuJoCo alone: replaying a recorded control step reproduces it exactly, but nudging one joint speed by 1e-13 rad/s changes the result by more than 1e-6 rad/s on 174 of 349 control steps (up to 1.5 rad/s); with the solver allowed 100 iterations it is 0 of 349. With the solver converged, the WebAssembly and native builds agree on every one of 1,222 single control steps to the last digit of the 32-bit observation, and a free run stays within 1e-3 for the whole episode. So the demo runs the same controller and the same physics as the Python reference, but a single run in the browser is a different sample of a chaotic system, not a replay.
 
 My first version of the test asked for 1e-4 on every single control step with the upstream solver, and failed (up to 0.07). The test header records this; the tolerance was not loosened to pass, it was moved to the converged-solver episodes where a step-by-step bound means something.
 
@@ -76,7 +76,7 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=../humanoid-zoo/src ../humanoid-zoo/.venv/b
 
 ## Load time and frame rate
 
-Measured on an Apple M5 Pro laptop from a local server, so network time is not included: the page is ready 0.7 to 1.0 s after navigation starts (0.66 to 0.78 s over three loads in a visible desktop browser, 0.82 to 1.03 s over three in headless Chromium). It loads 39 files, 32.5 MB uncompressed, 10.1 MB with gzip (the two WebAssembly files are 20.8 MB, the meshes 8.1 MB). The simulation holds 1.00x speed at the display's refresh rate: 120 frames/s in a visible browser window, 60 in headless Chromium with the Metal GPU backend. One control step (policy plus ten physics steps) takes about 0.3 ms of the 20 ms it has.
+Measured on an Apple M5 Pro laptop from a local server, so network time is not included: the page is ready 0.7 to 1.0 s after navigation starts (0.66 to 0.78 s over three loads in a visible desktop browser, 0.82 to 1.03 s over three in headless Chromium). It loads 39 files, 32.5 MB uncompressed (the two WebAssembly files are 20.8 MB, the meshes 8.1 MB). Gzipping every file gives 10.1 MB; whether a given host compresses `.wasm`, `.stl` and `.onnx` files was not checked. The simulation holds 1.00x speed at the display's refresh rate: 120 frames/s in a visible browser window, 60 in headless Chromium with the Metal GPU backend. One control step (policy plus ten physics steps) takes about 0.3 ms of the 20 ms it has.
 
 ## Licences
 
@@ -91,18 +91,18 @@ All third-party files are redistributed unmodified under licences that allow it,
 | three.js | npm `three` 0.187.0 | MIT |
 | Page code, tools, tests | this repository | MIT |
 
-Nothing was excluded for licence reasons. The other three robots in humanoid-zoo (Unitree G1 and Berkeley Humanoid, BSD-3-Clause; Apptronik Apollo, Apache-2.0) could also be redistributed; they are left out for size, not licence.
+Nothing was excluded for licence reasons. The other three robots in humanoid-zoo (Unitree G1 and Berkeley Humanoid, BSD-3-Clause; Apptronik Apollo, Apache-2.0) could also be redistributed; they are left out for effort and repository size, not licence.
 
 ## Limits
 
 - Simulation only, one released research checkpoint, flat ground. Nothing here describes the physical robot.
-- One robot. The G1, Apollo and Berkeley Humanoid meshes are 34, 68 and 26 MB, against 8 MB for the T1; adding them needs smaller visual meshes first.
+- One robot, and no robot selector. The brief for this page said to start with one and add others if it worked well; it does, and the others were not added. `sim.js` keeps the robot-specific values in one table, but each further robot needs its own reference traces, parity run and measured table, and 26 to 68 MB of meshes in the repository (T1: 8 MB), fetched only when chosen. Apollo also needs a different timestep and a command-dependent gait clock.
 - A push in the page is a single try at whatever moment you click, from whatever state the robot is in. The measured numbers are rates over 40 trials with push times of 3 to 4 s. Expect agreement in tendency, not push for push.
 - The measured numbers are for a commanded 0.5 m/s or standing. At other commanded speeds the page still shows those rows and says so.
 - A drag or click on the robot pushes in a direction of your choosing; the measurements used four directions (front, left, back, right).
 - The model only has collision shapes on the feet, as upstream. A robot that falls passes through the floor, so the page stops the run at the fall rule and restarts.
 - The delay control is the action-delay model from humanoid-zoo's atlas only. The atlas's other axes (sensor noise, friction, mass and so on) are not in the page.
-- Checked in Chromium on macOS (desktop, and a phone-sized emulated viewport). Not checked on Firefox, Safari, Windows or a physical phone.
+- Checked in Chromium on macOS (desktop, and an emulated Pixel 7 viewport with touch). Not checked on Firefox, Safari, Windows or a physical phone, and load time over a network was not measured.
 - onnxruntime-web is 1.31.1 and the Python reference used onnxruntime 1.32.0; their outputs differ by at most 2.1e-6 on the recorded observations.
 - The reference traces in `tests/reference/` are 16 MB of JSON.
 

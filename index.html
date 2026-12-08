@@ -16,14 +16,15 @@
   h2 { font-size: 1rem; margin: 0 0 8px; }
   p { margin: 0 0 10px; }
   .lede { max-width: 70ch; color: var(--mute); }
-  .simonly { display: inline-block; margin: 6px 0 16px; padding: 6px 10px; border-left: 4px solid var(--accent); background: #fff4ed; font-weight: 600; }
+  .credit { font-weight: 600; margin-bottom: 16px; }
+  .simonly { display: inline-block; margin: 6px 0 10px; padding: 6px 10px; border-left: 4px solid var(--accent); background: #fff4ed; font-weight: 600; }
   main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; }
   #stage { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
   canvas { display: block; width: 100%; height: min(68vh, 640px); touch-action: none; cursor: grab; }
   #status { position: absolute; left: 12px; top: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.9); border: 1px solid var(--line); font-weight: 600; }
   #status.fell { color: #b91c1c; } #status.ok { color: #15803d; }
   #hint, #perf { position: absolute; bottom: 8px; font-size: .8rem; color: var(--mute); background: rgba(255,255,255,.8); padding: 2px 8px; border-radius: 6px; }
-  #hint { left: 12px; right: 12px; } #perf { right: 12px; top: 12px; bottom: auto; font-variant-numeric: tabular-nums; }
+  #hint { left: 12px; right: 12px; } #perf { position: static; text-align: right; font-variant-numeric: tabular-nums; }
   #loading { position: absolute; inset: 0; display: grid; place-items: center; background: var(--card); color: var(--mute); text-align: center; padding: 20px; }
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
   label { display: block; font-weight: 600; font-size: .92rem; margin-top: 10px; }
@@ -55,6 +56,7 @@
   <h1>Push a simulated humanoid and see if it recovers</h1>
   <p class="lede">A simulated Booster T1 walks under a neural-network policy that its authors released. The physics (MuJoCo) and the policy both run in this page, on your machine. Click or drag on the robot to shove it, then compare what happens with what the same test measured over many trials.</p>
   <p class="simonly">Simulation only: this says nothing about the physical robot or any company's controller.</p>
+  <p class="credit">Policy and training by the <a href="https://github.com/google-deepmind/mujoco_playground">MuJoCo Playground</a> authors; robot model from <a href="https://github.com/google-deepmind/mujoco_menagerie">MuJoCo Menagerie</a>; this page adds the push controls and readout.</p>
 </header>
 
 <main>
@@ -63,7 +65,7 @@
     <div id="status" role="status" aria-live="polite">Loading</div>
     <div id="hint">Click the robot: push away from you. Drag on it: push along the drag. Drag the background: turn the camera.</div>
     <div id="perf"></div>
-    <div id="loading">Loading the simulator, robot model and policy (about 32 MB, or 10 MB from a host that compresses)…</div>
+    <div id="loading">Loading the simulator, robot model and policy (about 32 MB; less if the host compresses it)…</div>
   </div>
 
   <div>
@@ -102,7 +104,7 @@
         <p id="measured"></p>
         <p id="largest"></p>
         <p id="delayNote" class="small"></p>
-        <p class="small">Measured with <a href="https://github.com/rkparikh77/humanoid-zoo">humanoid-zoo</a> in desktop MuJoCo: 40 trials per push size (4 directions, 10 slightly different starts), the robot has to stay up for 4 s. Your pushes here are single tries at a moment you choose, so they will not match a rate exactly.</p>
+        <p class="small">Measured in desktop MuJoCo with the <a href="https://github.com/rkparikh77/humanoid-zoo">humanoid-zoo</a> test harness: 40 trials per push size (4 directions, 10 slightly different starts), the robot has to stay up for 4 s. The torso numbers are humanoid-zoo's published scorecard. The centre-of-mass numbers were run for this page with the same starts, push times and directions; humanoid-zoo itself reports that comparison on 12 trials. Your pushes here are single tries at a moment you choose, so they will not match a rate exactly.</p>
       </div>
     </div>
   </div>
@@ -111,7 +113,7 @@
 <section class="about">
   <h2>What you are seeing</h2>
   <p>Fifty times a second the policy reads the robot's joint angles and speeds, its body rotation rate, velocity and tilt, and the speed you asked for, and answers with a target angle for each joint. The simulator's joint motors pull toward those targets. Nobody wrote the walking gait by hand; it was learned in simulation by the MuJoCo Playground authors.</p>
-  <p>A push here is a constant sideways force for 0.1 s. Its size is given as the speed it would add to the robot if nothing resisted: impulse divided by robot mass, in m/s. The same impulse can be applied in two places. On the torso it lands about 19 cm above the robot's centre of mass, so it tips the robot as well as moving it. Shared among all links by mass it acts through the centre of mass and only moves it. The main finding of the humanoid-zoo test is the gap between the two: walking at 0.5 m/s, this policy stayed up in at least half the trials for torso pushes up to 0.6 m/s, and for pushes through the centre of mass up to 1.4 m/s. The policy was trained with the second kind (a sudden change of whole-body velocity), so a low score on torso pushes is a test outside its training and not a defect in it.</p>
+  <p>A push here is a constant sideways force for 0.1 s. Its size is given as the speed it would add to the robot if nothing resisted: impulse divided by robot mass, in m/s. The same impulse can be applied in two places. On the torso it lands about 19 cm above the robot's centre of mass, so it tips the robot as well as moving it. Shared among all links by mass it acts through the centre of mass and only moves it. The gap between the two is the main thing humanoid-zoo's push test found, and the reason for this page. In the 40-trial runs behind the readout above, walking at 0.5 m/s, this policy stayed up in at least half the trials for torso pushes up to 0.6 m/s, and for pushes through the centre of mass up to 1.4 m/s. The policy was trained with the second kind (a sudden change of whole-body velocity), so a low score on torso pushes is a test outside its training and not a defect in it.</p>
   <p>Action delay makes each joint target reach the motors late. The policy was trained with no delay. In the measurement it walked through 10 of 10 ten-second runs at 50 ms, 3 of 10 at 60 ms and none at 80 ms.</p>
   <p>The run stops when the torso tilts more than 60 degrees or the hips drop below 60% of their starting height, the fall rule of the test, and then starts again.</p>
 </section>
